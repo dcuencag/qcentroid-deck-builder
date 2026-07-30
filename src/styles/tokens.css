@@ -1,0 +1,123 @@
+/* ===================================================================
+   🔒 TEMA FIJO QCENTROID — NO EDITAR ESTOS VALORES.
+
+   Este fichero es la razón por la que todos los decks QCentroid se parecen
+   entre sí. Editarlo aquí rompe la consistencia de TODA la serie, no solo
+   de este deck. Si un deck necesita otro color, la respuesta es no.
+
+   ⛔ NO derives el tema de la marca del cliente, ni de una URL, ni de una
+      paleta conocida. El skill upstream (.bolt/skills/slides/SKILL.md)
+      manda hacerlo en su Step 0 y ofrece "nine theme families" en su
+      Step 2: AMBAS COSAS ESTÁN ANULADAS. La marca del deck es siempre
+      QCentroid, aunque el deck sea *para* un cliente. Los logos del
+      cliente van como CONTENIDO (pie, tile, Split), nunca como tema.
+
+   Dos presets cerrados, no hay tercero:
+     :root      → CLARO (blanco + teal). El default.
+     html.dark  → OSCURO (near-black + mint). Se activa con
+                  <html class="dark"> en index.html. Ver THEMING.md.
+
+   Paleta: los 5 colores de marca de QCENTROID_BRAND.md —
+     #0B0C10 near-black · #1F2833 dark navy · #C5C6C7 cool gray
+     #66FCF1 bright mint · #45A29E teal
+   Todo valor aquí es uno de esos 5, o un tint/shade/rgba suyo. Un hue nuevo
+   (morado, rojo, azul off-brand) no.
+
+   Vocabulario de tokens compartido con los skills `slides` y `webdeck`:
+   cambiar NOMBRES rompe el motor. Editar --primary recolorea todo el deck,
+   incluido el dock.
+   =================================================================== */
+
+/* ── PRESET CLARO (default) ─────────────────────────────────────────
+   Mint #66FCF1 está DELIBERADAMENTE AUSENTE: falla contraste sobre
+   blanco. En claro el único acento legible es el teal. */
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-grad-1: rgba(69, 162, 158, 0.1); /* teal wash */
+  --bg-grad-2: rgba(31, 40, 51, 0.05); /* navy wash */
+  --surface: rgba(69, 162, 158, 0.05); /* teal tint panel */
+  --surface-2: rgba(69, 162, 158, 0.1);
+
+  /* Ink */
+  --fg: #1f2833; /* dark navy — body text on light */
+  --fg-muted: #55606d; /* navy lightened */
+  --fg-faint: #8b949e; /* between navy and cool gray */
+
+  /* Hairlines */
+  --hair: rgba(31, 40, 51, 0.14);
+  --hair-2: rgba(31, 40, 51, 0.07);
+
+  /* Accent — ONE accent. Teal is the only brand color legible on white. */
+  --primary: #45a29e;
+  --accent: linear-gradient(115deg, #45a29e 0%, #3c918e 55%, #2f7773 100%);
+  --accent-ink: #ffffff; /* text ON the teal accent */
+
+  /* Radius */
+  --radius: 18px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+
+  /* Depth — light theme: soft navy shadows, not black */
+  --shadow: 0 40px 90px -50px rgba(31, 40, 51, 0.4);
+  --glow: 0 30px 80px -40px rgba(69, 162, 158, 0.45);
+
+  /* Type */
+  --font-head: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --dur: 0.4s;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Atmosphere — dialed down; grain and vignette read as dirt on white */
+  --grain: 0.015;
+  --vignette: rgba(31, 40, 51, 0.05);
+
+  /* Responsive gutter — fluid side / vertical padding */
+  --gutter: clamp(28px, 6vw, 120px);
+  --gutter-y: clamp(40px, 8vh, 96px);
+}
+
+/* ── PRESET OSCURO (opcional) ───────────────────────────────────────
+   Activar con <html class="dark"> en index.html. Una sola edición: el
+   logo (<BrandLogo/>) y color-scheme cambian solos.
+   Aquí mint #66FCF1 SÍ es el acento, pero de alto impacto: cifras
+   hero, estados activos, glow. El teal #45A29E hace los bordes y tags
+   discretos. Mint nunca sobre #C5C6C7 ni sobre blanco.
+   Solo se redefine lo que cambia: radius, type, motion y gutter se
+   heredan del bloque de arriba. */
+html.dark {
+  /* Surfaces */
+  --bg: #0b0c10;
+  --bg-grad-1: rgba(102, 252, 241, 0.1); /* mint wash */
+  --bg-grad-2: rgba(69, 162, 158, 0.07); /* teal wash */
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.07);
+
+  /* Ink */
+  --fg: #ffffff;
+  --fg-muted: #c5c6c7; /* cool gray */
+  --fg-faint: #7a828b;
+
+  /* Hairlines */
+  --hair: rgba(255, 255, 255, 0.1);
+  --hair-2: rgba(255, 255, 255, 0.06);
+
+  /* Accent */
+  --primary: #66fcf1;
+  --accent: linear-gradient(115deg, #66fcf1 0%, #4fd4cf 55%, #45a29e 100%);
+  --accent-ink: #0b0c10; /* text ON the mint accent */
+
+  /* Depth */
+  --shadow: 0 50px 120px -50px rgba(0, 0, 0, 0.9);
+  --glow: 0 30px 80px -40px rgba(102, 252, 241, 0.45);
+
+  /* Atmosphere — dark tolerates the grain the light theme can't */
+  --grain: 0.035;
+  --vignette: rgba(0, 0, 0, 0.22);
+}
