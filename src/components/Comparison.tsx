@@ -8,6 +8,7 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useInView } from '../deck/useInView';
+import { useDeck } from '../deck/DeckContext';
 
 export type CompRow = { label: string; values: (boolean | string)[] };
 
@@ -46,7 +47,10 @@ export default function Comparison({
   highlight?: number;
 }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
+  const { isStatic } = useDeck();
   const reduce = useReducedMotion();
+  // ver Table.tsx: en estático el initial no se anima nunca y dejaría la fila oculta
+  const animate = !isStatic && !reduce;
   const vcols = cols.length - 1;
   return (
     <div
@@ -68,7 +72,7 @@ export default function Comparison({
         <motion.div
           key={ri}
           className="cmp-row"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
+          initial={animate ? { opacity: 0, y: 10 } : false}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{
             duration: 0.45,

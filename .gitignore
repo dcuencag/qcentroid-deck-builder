@@ -6,3 +6,4 @@ dist/
 dist-single
 
 # el build publicado en Pages SI se versiona (docs/index.html)
+dist-catalog

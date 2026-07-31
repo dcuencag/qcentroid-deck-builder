@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useDeck } from '../deck/DeckContext';
 
 /* Tabbed content with a sliding accent pill (framer layoutId, scoped per
    instance so multiple Tabs coexist) and a cross-fade between panels. The bar
@@ -15,8 +16,11 @@ export default function Tabs({
   defaultTab?: number;
 }) {
   const pillId = useId();
+  const { isStatic } = useDeck();
   const reduce = useReducedMotion();
   const [active, setActive] = useState(defaultTab);
+  // ver Table.tsx: en estático el initial no se anima nunca y el panel saldría vacío
+  const animate = !isStatic && !reduce;
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -65,7 +69,7 @@ export default function Tabs({
           <motion.div
             key={active}
             className="tabs-panel-inner"
-            initial={{ opacity: 0, y: 8, filter: 'blur(2px)' }}
+            initial={animate ? { opacity: 0, y: 8, filter: 'blur(2px)' } : false}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
             transition={{
