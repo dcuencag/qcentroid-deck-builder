@@ -71,8 +71,14 @@ const doc = `<!doctype html>
 ${themeCss()}
 /* ── Puesta en página del catálogo ─────────────────────────────────────
    Cada slide es una página fija de 1280×720 (16:9). Sin JavaScript: lo que
-   se ve en el HTML es lo que hay en el HTML. */
-body { background: #e8eaed; margin: 0; padding: 32px; }
+   se ve en el HTML es lo que hay en el HTML.
+
+   La primera regla NO es cosmética. El CSS del tema viene de una app de
+   presentación a pantalla completa: fija height 100% en html/body y
+   overflow hidden en body. Heredado tal cual, el catálogo se quedaba
+   clavado en la primera slide, sin poder desplazarse. */
+html, body { height: auto; overflow: visible; }
+body { background: #e8eaed; margin: 0; padding: 24px 16px 48px; }
 .cat-page {
   width: 1280px; height: 720px; position: relative; overflow: hidden;
   margin: 0 auto 28px; background: var(--bg);
@@ -83,7 +89,33 @@ body { background: #e8eaed; margin: 0; padding: 32px; }
   width: 1280px; margin: 0 auto 6px; font: 600 13px/1.4 Inter, system-ui, sans-serif;
   color: #5f6368; letter-spacing: .04em; text-transform: uppercase;
 }
+/* Índice: navegación por anclas, HTML puro. Sin JavaScript que un conversor
+   pueda ignorar o que rompa el fichero al abrirlo desde el correo. */
+.cat-index {
+  width: 1280px; margin: 0 auto 28px; padding: 18px 22px;
+  background: #fff; border-radius: 10px; box-shadow: 0 2px 18px rgba(0,0,0,.10);
+  font: 400 13px/1.9 Inter, system-ui, sans-serif; color: #202124;
+}
+.cat-index h1 { font: 700 17px/1.3 Inter, system-ui, sans-serif; margin: 0 0 4px; }
+.cat-index p { margin: 0 0 12px; color: #5f6368; }
+.cat-index ol {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 18px;
+}
+.cat-index a { color: #0f6f6a; text-decoration: none; }
+.cat-index a:hover { text-decoration: underline; }
+.cat-index .n { color: #9aa0a6; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.cat-top {
+  display: block; width: 1280px; margin: -18px auto 26px; text-align: right;
+  font: 400 12px/1 Inter, system-ui, sans-serif; color: #80868b; text-decoration: none;
+}
+/* Las páginas miden 1280 fijos. En pantallas menores se encoge la vista para
+   poder recorrerlas; la impresión y la conversión siguen a tamaño real. */
+@media screen and (max-width: 1360px) { body { zoom: 0.78; } }
+@media screen and (max-width: 1060px) { body { zoom: 0.58; } }
+@media screen and (max-width: 800px)  { body { zoom: 0.42; } }
 @media print {
+  .cat-index, .cat-top { display: none; }
   @page { size: 1280px 720px; margin: 0; }
   body { background: #fff; padding: 0; }
   .cat-label { display: none; }
@@ -92,10 +124,22 @@ body { background: #e8eaed; margin: 0; padding: 32px; }
 </style>
 </head>
 <body>
+<nav class="cat-index" id="top">
+  <h1>QCentroid · catálogo de slides</h1>
+  <p>${pages.length} bloques, uno por página de 1280×720. Pulsa un nombre para saltar.</p>
+  <ol>
 ${pages
   .map(
     (p, i) =>
-      `<div class="cat-label">${String(i + 1).padStart(2, '0')} · ${p.label} <span style="opacity:.6">(${p.type})</span></div>\n<section class="cat-page" data-block="${p.type}">${p.html}</section>`
+      `    <li><span class="n">${String(i + 1).padStart(2, '0')}</span><a href="#s${i + 1}">${p.label}</a></li>`
+  )
+  .join('\n')}
+  </ol>
+</nav>
+${pages
+  .map(
+    (p, i) =>
+      `<div class="cat-label" id="s${i + 1}">${String(i + 1).padStart(2, '0')} · ${p.label} <span style="opacity:.6">(${p.type})</span></div>\n<section class="cat-page" data-block="${p.type}">${p.html}</section>\n<a class="cat-top" href="#top">↑ índice</a>`
   )
   .join('\n')}
 </body>
